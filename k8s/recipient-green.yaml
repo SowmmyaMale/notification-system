@@ -1,0 +1,32 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: micro-recipient-green
+  namespace: notification-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: micro-recipient-green
+  template:
+    metadata:
+      labels:
+        app: micro-recipient-green
+        version: green
+    spec:
+      containers:
+        - name: micro-recipient
+          image: notification-system-micro-recipient:v2
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8082
+          env:
+            - name: SPRING_RABBITMQ_HOST
+              value: rabbitmq
+            - name: SPRING_RABBITMQ_PORT
+              value: "5672"
+            - name: SPRING_RABBITMQ_USERNAME
+              value: guest
+            - name: SPRING_RABBITMQ_PASSWORD
+              value: guest

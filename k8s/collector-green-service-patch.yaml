@@ -1,0 +1,4 @@
+spec:
+  selector:
+    app: micro-collector-green
+    version: green
