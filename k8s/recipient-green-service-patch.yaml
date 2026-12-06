@@ -1,0 +1,5 @@
+
+spec:
+  selector:
+    app: micro-recipient-green
+    version: green

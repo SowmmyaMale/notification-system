@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: micro-collector
+  namespace: notification-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: micro-collector
+  template:
+    metadata:
+      labels:
+        app: micro-collector
+    spec:
+      containers:
+        - name: micro-collector
+          image: notification-system-micro-collector:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8083
+          env:
+            - name: RECIPIENT_URL
+              value: http://micro-recipient:8082
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: micro-collector
+  namespace: notification-system
+spec:
+  selector:
+    app: micro-collector
+  ports:
+    - port: 8083
+      targetPort: 8083
+  type: ClusterIP

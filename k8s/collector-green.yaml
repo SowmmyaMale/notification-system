@@ -1,0 +1,34 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: micro-collector-green
+  namespace: notification-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: micro-collector-green
+  template:
+    metadata:
+      labels:
+        app: micro-collector-green
+        version: green
+    spec:
+      containers:
+        - name: micro-collector
+          image: notification-system-micro-collector:v4
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8083
+          env:
+            - name: RECIPIENT_URL
+              value: http://micro-recipient:8082
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://postgres:5432/notification_db
+            - name: SPRING_DATASOURCE_USERNAME
+              value: notification_user
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: notification_pass
+            - name: COLLECTOR_REPLICAS
+              value: "3"
